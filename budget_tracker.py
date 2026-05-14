@@ -106,10 +106,26 @@ h1,h2,h3,h4 {
 """, unsafe_allow_html=True)
 
 # ======================================================
-# FILE
+# USER LOGIN
 # ======================================================
 
-DATA_FILE = "expenses.json"
+st.sidebar.title("👤 User Login")
+
+username = st.sidebar.text_input(
+    "Enter Your Name"
+)
+
+if username.strip() == "":
+    st.warning("Please enter your name in sidebar")
+    st.stop()
+
+# ======================================================
+# AUTO USER FILE
+# ======================================================
+
+safe_username = username.strip().replace(" ", "_").lower()
+
+DATA_FILE = f"{safe_username}_expenses.json"
 
 # ======================================================
 # LOAD DATA
@@ -139,6 +155,24 @@ st.markdown("""
 <div class="main-title">
     <h1>💰 Expense Calculator</h1>
     <p>Simple Daily Expense Tracker</p>
+</div>
+""", unsafe_allow_html=True)
+
+# ======================================================
+# USER DISPLAY
+# ======================================================
+
+st.markdown(f"""
+<div style="
+background:#1e293b;
+padding:12px;
+border-radius:12px;
+margin-bottom:20px;
+text-align:center;
+color:white;
+font-weight:bold;
+">
+Logged in as: {username}
 </div>
 """, unsafe_allow_html=True)
 
@@ -280,7 +314,6 @@ st.subheader("🧾 All Expenses")
 
 if expenses:
 
-    # Show latest first
     expenses = sorted(expenses, key=lambda x: x["date"], reverse=True)
 
     for i, e in enumerate(expenses):
@@ -338,7 +371,7 @@ if expenses:
 
                 col_save, col_delete = st.columns(2)
 
-                # SAVE CHANGES
+                # SAVE
                 with col_save:
 
                     if st.button("💾 Save Changes", key=f"save_{i}"):
@@ -354,7 +387,7 @@ if expenses:
 
                         st.rerun()
 
-                # DELETE EXPENSE
+                # DELETE
                 with col_delete:
 
                     if st.button("🗑️ Delete", key=f"delete_{i}"):
@@ -371,10 +404,10 @@ else:
     st.info("No expenses added yet")
 
 # ======================================================
-# MONTHLY TABLE
+# EXPENSE TABLE
 # ======================================================
 
-st.subheader("📊 Monthly Expense Table")
+st.subheader("📊 Expense Table")
 
 if expenses:
 
@@ -387,7 +420,7 @@ if expenses:
     )
 
 # ======================================================
-# DELETE EVERYTHING
+# DELETE ALL
 # ======================================================
 
 st.markdown("---")
